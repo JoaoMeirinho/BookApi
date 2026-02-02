@@ -1,0 +1,35 @@
+
+Table users {
+  id integer [primary key]
+  name varchar
+  email varchar [unique]
+  password varchar
+  created_at timestamp
+}
+
+Table Books {
+  id integer [primary key]
+  title varchar
+  description text
+  link_image varchar
+  pages integer
+  genre varchar
+  authors array
+  publisher varchar
+  published_date date
+  isbn varchar [unique]
+}
+
+Table Librarys {
+  user_id integer [ref: > users.id]
+  book_id integer [ref: > Books.id]
+}
+
+Table Reviews {
+  id integer [primary key]
+  book_id integer [ref: > Books.id]
+  user_id integer [ref: > users.id]
+  review_text text
+  rating float
+  created_at timestamp
+}
