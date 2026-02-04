@@ -14,7 +14,11 @@ return new class extends Migration
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('book_id')->constrained('books')->onDelete('cascade');
+            $table->string('google_book_id');
+            $table->foreign('google_book_id')
+              ->references('google_book_id')
+              ->on('books')
+              ->onDelete('cascade');
             $table->integer('rating');
             $table->text('review_text')->nullable();
             $table->timestamps();

@@ -12,8 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('books', function (Blueprint $table) {
-            $table->id();
-            $table->string('google_book_id')->unique();
+            $table->string('google_book_id')->primary();
             $table->string('title');
             $table->text('description');
             $table->string('link_image');

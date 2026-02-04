@@ -16,7 +16,8 @@ class Book extends Model
         'genre',
         'authors',
         'published_date',
-        'isbn',
+        'isbn_10',
+        'isbn_13',
     ];
 
     protected $casts = [

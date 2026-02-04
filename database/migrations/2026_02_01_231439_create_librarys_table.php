@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('book_user', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('book_id')->constrained('books')->onDelete('cascade');
+            $table->string('google_book_id');
+            $table->foreign('google_book_id')
+              ->references('google_book_id')
+              ->on('books')
+              ->onDelete('cascade');
             $table->timestamps();
         });
     }

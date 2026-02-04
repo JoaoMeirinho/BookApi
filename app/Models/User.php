@@ -45,4 +45,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function books()
+    {
+        return $this->belongsToMany(Book::class, 'book_user', 'user_id', 'google_book_id')
+                    ->withPivot('status')
+                    ->withTimestamps();
+    }
 }
