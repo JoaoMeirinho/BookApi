@@ -1,5 +1,30 @@
 
 services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: book_api_app
+    restart: unless-stopped
+    env_file:
+      - .env
+
+  nginx:
+    image: nginx:alpine
+    container_name: book_api_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      # Copia a configuração do Nginx (mostro abaixo)
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      # IMPORTANTE: Em produção, o Nginx também precisa acessar a pasta public
+      # Se você estiver usando a imagem de artefato, o ideal é que o Nginx 
+      # também aponte para os arquivos que estão no container 'app'
+      - .:/var/www/html:ro 
+    depends_on:
+      - app
+
   mysql:
     image: mysql:8.0
     container_name: bookapi_mysql

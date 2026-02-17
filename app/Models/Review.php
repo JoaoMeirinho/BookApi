@@ -11,7 +11,6 @@ class Review extends Model
         'book_id',
         'rating',
         'review_text',
-        'rating'
     ];
 
 }
