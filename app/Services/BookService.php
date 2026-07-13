@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\Book;
 use Illuminate\Support\Facades\Http;
 
-class StoreBook
+class BookService
 {
     /**
      * Create a new class instance.

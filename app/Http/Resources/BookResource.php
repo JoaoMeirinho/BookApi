@@ -15,7 +15,7 @@ class BookResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'google_book_id' => $this->google_book_id,
             'title' => $this->title,
             'author' => $this->author,
             'description' => $this->description,
@@ -24,9 +24,9 @@ class BookResource extends JsonResource
             'pages' => $this->pages,
             'published_year' => $this->published_year,
             'genre' => $this->genre,
-            'isbn' => $this->isbn,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'isbn_13' => $this->isbn_13,
+            'isbn_10' => $this->isbn_10,
+            'reviews' => $this->reviews
         ];
     }
 }

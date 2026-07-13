@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Book extends Model
 {
+    protected $primaryKey = 'google_book_id';
+    public $incrementing = false;
+    protected $keyType = 'string';
+
     protected $fillable = [
         'google_book_id',
         'title',
@@ -25,9 +29,9 @@ class Book extends Model
         'published_date' => 'date',
     ];
 
-    protected function reviews()
+    public function reviews()
     {
-        return $this->hasMany(Review::class);
+        return $this->hasMany(Review::class, 'google_book_id', 'google_book_id');
     }
 
 }

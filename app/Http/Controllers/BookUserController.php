@@ -4,10 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookUserRequest;
 use App\Models\Book;
-use App\Services\StoreBook;
+use App\Services\BookService;
 use Illuminate\Http\Request;
-use Illuminate\Session\Store;
-use Illuminate\Support\Facades\Http;
 
 class BookUserController extends Controller
 {
@@ -16,7 +14,9 @@ class BookUserController extends Controller
      */
     public function index()
     {
-        //
+        $user = auth()->user();
+        $books = $user->books;
+        return response()->json($books);
     }
 
     /**
@@ -26,15 +26,10 @@ class BookUserController extends Controller
     {
         $validated = $request->validated();
         $book = Book::where('google_book_id', $validated['google_book_id'])->first();
-        if (!$book) {
-            $book = StoreBook::store($validated['google_book_id']);
-            if (!$book) {
-                return response()->noContent(404);
-            }
-        }
+        
         $user = auth()->user();
         $user->books()->attach($book->google_book_id, ['status' => $validated['status']]);
-        return response()->noContent( 201);
+        return response()->noContent(201);
     }
 
     /**
@@ -42,7 +37,7 @@ class BookUserController extends Controller
      */
     public function show(string $id)
     {
-        //
+        
     }
 
     /**
@@ -50,7 +45,7 @@ class BookUserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        
     }
 
 }

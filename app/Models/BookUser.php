@@ -7,11 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class BookUser extends Model
 {
     protected $table = 'book_user';
-
+    public $incrementing = false;
+    public $timestamps = true;
+    
     protected $fillable = [
         'user_id',
         'google_book_id',
         'status',
+        'reading_progress'
     ];
 
     public function user()
