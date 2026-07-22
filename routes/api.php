@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\BookUserController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\FollowController;
 
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
@@ -30,6 +32,16 @@ Route::prefix('review')->middleware('auth:sanctum')->group(function () {
     Route::delete('/{review}', [ReviewController::class, 'destroy']);
 });
 
+Route::prefix('follow')->middleware('auth:sanctum')->group(function () {
+    Route::post('/{user}', [FollowController::class, 'follow']);
+    Route::get('/{user}/followers', [FollowController::class, 'listFollowers']);
+    Route::get('/{user}/following', [FollowController::class, 'listFollowing']);
+});
 
-
+Route::prefix('comment')->middleware('auth:sanctum')->group(function () {
+    Route::get('/post/{postId}/top', [CommentController::class, 'listTopLevelCommentsByPostId']);
+    Route::get('/post/{postId}/all', [CommentController::class, 'listCommentsByPostId']);
+    Route::post('/', [CommentController::class, 'create']);
+    Route::delete('/{comment}', [CommentController::class, 'destroy']);
+});
 

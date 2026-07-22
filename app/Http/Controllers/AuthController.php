@@ -59,7 +59,7 @@ class AuthController extends Controller
             );
 
             // Gera o Token de API do Laravel Sanctum para este usuário
-            $apiToken = $user->createToken('nextjs_app_token')->plainTextToken;
+            $apiToken = $user->createToken('auth_token')->plainTextToken;
 
             // Retorna o token da SUA API para o Next.js no formato JSON
             return response()->json([
