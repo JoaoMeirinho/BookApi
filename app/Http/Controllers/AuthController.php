@@ -68,7 +68,7 @@ class AuthController extends Controller
                 'user' => $user
             ]);
 
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             // Se o token do Google for inválido ou estiver expirado
             return response()->json([
                 'success' => false,

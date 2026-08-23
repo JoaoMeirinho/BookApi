@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class BookUser extends Model
 {
+    use HasFactory;
+
     protected $table = 'book_user';
     public $incrementing = false;
     public $timestamps = true;

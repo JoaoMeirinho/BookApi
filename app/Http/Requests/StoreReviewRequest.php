@@ -22,9 +22,9 @@ class StoreReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'google_book_id' => 'required|exists:book,google_book_id',
-            'rating' => 'required|decimal:1|min:1|max:5',
-            'review' => 'required|string',
+            'google_book_id' => 'required|exists:books,google_book_id',
+            'rating' => 'required|numeric|min:1|max:5',
+            'review_text' => 'required|string',
         ];
     }
 }
