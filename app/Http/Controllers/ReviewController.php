@@ -26,10 +26,11 @@ class ReviewController extends Controller
     public function create(StoreReviewRequest $request)
     {
         $validated = $request->validated();
-        $isInLibrary = auth()->user()->books()->where('google_book_id', $validated['google_book_id'])->exists();
+        $isInLibrary = auth()->user()->books()->where('books.google_book_id', $validated['google_book_id'])->exists();
         if (!$isInLibrary) {
             return response()->noContent(403);
         }
+        $validated['user_id'] = auth()->id();
         $review = Review::create($validated);
         return response()->json($review);
     }
@@ -37,6 +38,10 @@ class ReviewController extends Controller
     public function update(UpdateReviewRequest $request, Review $review)
     {
         $validated = $request->validated();
+        if($review->user_id != auth()->id()) {
+            return response()->noContent(403);
+        }
+        $validated['rating'] = round($validated['rating'], 1);
         $review->update($validated);
         return response()->json($review);
     }

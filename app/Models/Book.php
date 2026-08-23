@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Book extends Model
 {
+    use HasFactory;
+
     protected $primaryKey = 'google_book_id';
     public $incrementing = false;
     protected $keyType = 'string';
@@ -34,4 +37,13 @@ class Book extends Model
         return $this->hasMany(Review::class, 'google_book_id', 'google_book_id');
     }
 
+    public function getAuthorAttribute()
+    {
+        return is_array($this->authors) ? implode(', ', $this->authors) : $this->authors;
+    }
+
+    public function getPublishedYearAttribute()
+    {
+        return $this->published_date ? $this->published_date->format('Y') : null;
+    }
 }

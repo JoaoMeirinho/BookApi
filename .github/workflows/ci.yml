@@ -1,0 +1,70 @@
+name: CI with Pest Coverage and Auto-PR
+
+on:
+  push:
+    branches-ignore:
+      - main # Runs on pushes to any branch except main (e.g. dev, feature branches)
+
+permissions:
+  contents: read
+  pull-requests: write # Required for GitHub CLI to create/manage pull requests
+
+jobs:
+  build-test:
+    name: Build, Test & Check Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pdo, sqlite, pdo_sqlite, bcmath
+          coverage: pcov # Using pcov as it is faster than xdebug for coverage reports
+
+      - name: Copy .env file
+        run: php -r "file_exists('.env') || copy('.env.example', '.env');"
+
+      - name: Install Composer dependencies
+        run: composer install --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+
+      - name: Generate Laravel application key
+        run: php artisan key:generate
+
+      - name: Run Tests with Pest and generate Clover coverage
+        # If Pest is not yet installed in vendor/bin, we check if it exists, otherwise fall back to PHPUnit
+        run: |
+          if [ -f vendor/bin/pest ]; then
+            vendor/bin/pest --coverage-clover=coverage.xml
+          else
+            echo "⚠️ Pest not found in vendor/bin. Falling back to PHPUnit..."
+            vendor/bin/phpunit --coverage-clover=coverage.xml
+          fi
+
+      - name: Verify Code Coverage (Minimum 80%)
+        run: php tests/check-coverage.php coverage.xml 80
+
+      - name: Create Pull Request to main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Only create PR if pushing a branch that is not main
+          # Get branch name
+          BRANCH_NAME="${{ github.ref_name }}"
+          
+          echo "Checking if PR already exists from $BRANCH_NAME to main..."
+          PR_EXISTS=$(gh pr list --head "$BRANCH_NAME" --base main --json number --jq '.[0].number')
+          
+          if [ -n "$PR_EXISTS" ]; then
+            echo "✅ A Pull Request (#$PR_EXISTS) already exists for branch $BRANCH_NAME to main. Skipping creation."
+          else
+            echo "🚀 Creating Pull Request from $BRANCH_NAME to main..."
+            gh pr create \
+              --title "Sync: $BRANCH_NAME to main" \
+              --body "Automated Pull Request created by GitHub Actions after successfully running tests with Pest and verifying >= 80% coverage." \
+              --base main \
+              --head "$BRANCH_NAME"
+          fi

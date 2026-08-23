@@ -19,7 +19,7 @@ class CommentController extends Controller
 
     public function listCommentsByPostId(int $postId)
     {
-        $comments = Comment::where('post_id', $postId)->get();
+        $comments = Comment::where('post_id', $postId)->with('user')->get();
         return ListCommentsResource::collection($comments);
     }
 

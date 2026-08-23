@@ -8,6 +8,12 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_PASSWORD: rootpassword
 
   nginx:
     image: nginx:alpine

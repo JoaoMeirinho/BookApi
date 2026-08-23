@@ -11,7 +11,7 @@ class UpdateReviewRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,8 +22,8 @@ class UpdateReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'rating' => 'sometimes|decimal:1|min:1|max:5',
-            'review' => 'sometimes|string',
+            'rating' => 'sometimes|numeric|min:1|max:5',
+            'review_text' => 'sometimes|string|max:500|min:3',
         ];
     }
 }

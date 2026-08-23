@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Comment extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'post_id',
         'user_id',
@@ -37,5 +40,11 @@ class Comment extends Model
     public function scopeTopLevel($query)
     {
         return $query->whereNull('parent_id');
+    }
+
+    //recursive function to get all children comments
+    public function getAllReplies()
+    {
+        return $this->replies()->with('getAllReplies')->get();
     }
 }

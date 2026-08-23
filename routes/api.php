@@ -17,7 +17,7 @@ Route::prefix('auth')->group(function () {
 
 Route::prefix('books')->group(function () {
     Route::get('/', [BookController::class, 'index']);
-    Route::post('/', [BookUserController::class, 'store']);
+    Route::post('/', [BookUserController::class, 'store'])->middleware('auth:sanctum');
     Route::get('/{id}', [BookController::class, 'show']);
 });
 
