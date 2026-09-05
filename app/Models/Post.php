@@ -17,6 +17,11 @@ class Post extends Model
         'content',
     ];
 
+    protected $casts = [
+        'spoiler' => 'boolean',
+        'progress_page' => 'integer',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -24,11 +29,16 @@ class Post extends Model
 
     public function book()
     {
-        return $this->belongsTo(Book::class, 'google_book_id');
+        return $this->belongsTo(Book::class, 'google_book_id', 'google_book_id');
     }
 
     public function likes()
     {
         return $this->hasMany(Like::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 }

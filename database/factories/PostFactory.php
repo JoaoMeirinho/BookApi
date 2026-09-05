@@ -20,10 +20,32 @@ class PostFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'google_book_id' => Book::factory(),
+            'google_book_id' => Book::factory(['pages' => 500]),
             'spoiler' => $this->faker->boolean(),
             'progress_page' => $this->faker->numberBetween(1, 100),
             'content' => $this->faker->text(500), 
         ];
+    }
+
+    public function withoutBook(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'google_book_id' => null,
+            'progress_page' => null,
+        ]);
+    }
+
+    public function withSpoiler(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'spoiler' => true,
+        ]);
+    }
+
+    public function withoutSpoiler(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'spoiler' => false,
+        ]);
     }
 }

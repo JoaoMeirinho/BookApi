@@ -37,6 +37,11 @@ class Book extends Model
         return $this->hasMany(Review::class, 'google_book_id', 'google_book_id');
     }
 
+    public function posts()
+    {
+        return $this->hasMany(Post::class, 'google_book_id', 'google_book_id');
+    }
+
     public function getAuthorAttribute()
     {
         return is_array($this->authors) ? implode(', ', $this->authors) : $this->authors;

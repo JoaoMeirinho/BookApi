@@ -83,4 +83,9 @@ class AuthController extends Controller
 
         return response()->noContent(204);
     }
+
+    public function sendChangePassword(Request $request)
+    {
+        
+    }
 }
